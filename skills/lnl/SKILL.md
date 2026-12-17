@@ -1,6 +1,6 @@
 ---
-name: lnl
-description: Use when you write or edit a Markdown file that holds, or will hold, an `lnl` block: a skill, a rule, or AGENTS.md.
+name: "lnl"
+description: "Use when you write or edit a Markdown file that holds, or will hold, an `lnl` block: a skill, a rule, or AGENTS.md."
 metadata:
   source: https://github.com/dsl400/lnl
   version: 0.3.0
@@ -24,7 +24,9 @@ A flow is one ` ```lnl ` block in a Markdown file. One line, one instruction; `;
 | `SAY <text>` | message to the user |
 | `END` | end of flow |
 
-## Frontmatter
+Validator: [lnl.mjs](lnl.mjs) — `lint <file.md>`, `graph <file.md> --format mermaid|dot`, `edit <file.md>`.
+
+## skill template
 
 Skill, `.claude/skills/<name>/SKILL.md`:
 
@@ -34,17 +36,6 @@ name: <name>            # kebab-case, same as the folder
 description: Use when <trigger>.   # the agent picks the skill by this line; max 256 characters
 ---
 ```
-
-Rule, `.claude/rules/<topic>.md`:
-
-```yaml
----
-paths:                  # globs; the rule loads only for matching files
-  - "src/**/*.js"       # omit paths to load the rule always
----
-```
-
-Validator: [lnl.mjs](lnl.mjs) — `lint <file.md>`, `graph <file.md> --format mermaid|dot`, `edit <file.md>`.
 
 ```lnl
 START:
