@@ -26,6 +26,17 @@ A flow is one ` ```lnl ` block in a Markdown file. One line, one instruction; `;
 
 Validator: [lnl.mjs](lnl.mjs) — `lint <file.md>`, `graph <file.md> --format mermaid|dot`, `edit <file.md>`.
 
+## Semantic compression
+
+State only what the agent cannot infer from context or shared conventions.
+Use a familiar term for a concept. Keep any detail whose omission could
+change the action or result.
+
+| Filler | Direct |
+|---|---|
+| `DO split the text into smaller parts that the model calls tokens` | `DO tokenize the text` |
+| `CHECK each row has an ID different from every other row in the same tenant` | `CHECK IDs are unique per tenant` |
+
 ## skill template
 
 Skill, `.claude/skills/<name>/SKILL.md`:
@@ -40,6 +51,7 @@ description: Use when <trigger>.   # the agent picks the skill by this line; max
 ```lnl
 START:
   DO    write the flow in one lnl block
+  DO    apply semantic compression to each instruction
 LINT:
   ADD   1 to <l>
   STOP  show the diagnostics and ask the human how to continue IF <l> >= 4

@@ -8,6 +8,9 @@ engine lints the flows and draws them.
 
 ## Why
 
+- Semantic compression lets a familiar term or the surrounding context carry
+  part of an instruction. Keep the scope explicit when it affects the result.
+  For example, global uniqueness would reject IDs shared across tenants.
 - A model builds the meaning of each token from the tokens near it (each layer
   adds "annotations" to the vector of the token). A rule whose condition and
   action sit on the same line, next to each other, reads complete alone.
